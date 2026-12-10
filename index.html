@@ -247,7 +247,10 @@
       justify-content: space-between;
       gap: 10px;
       box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
+    .triage-card:hover { transform: translateY(-2px); border-color: var(--gold); }
     .triage-q { font-size: 14px; font-weight: 600; line-height: 1.38; }
     .triage-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .map-chip {
@@ -262,6 +265,103 @@
       font-family: inherit;
     }
     .map-chip:hover { background: var(--gold); color: #132030; border-color: var(--gold); }
+
+    /* Onboarding Guide & Custom State Matcher */
+    .guide-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .g-step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.8px;
+      line-height: 1.42;
+    }
+    .g-step-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .guide-tabs-expl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.4px;
+      color: var(--muted);
+    }
+    .guide-tabs-expl strong { color: var(--ink); }
+
+    .custom-state-panel {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 3.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+    }
+    .custom-results {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .custom-match {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 11px;
+      padding: 10px 13px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+    .custom-match:hover { border-color: var(--gold); transform: translateX(2px); }
+    .fallback-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .btn-soft {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-soft:hover { border-color: var(--gold); background: var(--surface); }
 
     /* Library Search & Filters */
     .search-input {
@@ -517,7 +617,7 @@
     .toast.show { opacity: 1; }
 
     @media (max-width: 680px) {
-      .triage-grid, .maps-grid, .canvas-grid.cols-2, .canvas-grid.cols-3, .sliders-row, .radar-wrap {
+      .triage-grid, .maps-grid, .canvas-grid.cols-2, .canvas-grid.cols-3, .sliders-row, .radar-wrap, .guide-steps, .guide-tabs-expl {
         grid-template-columns: 1fr;
       }
       .streak-grid { grid-template-columns: repeat(6, 1fr); }
@@ -537,6 +637,7 @@
         </div>
       </div>
       <div class="top-controls">
+        <button class="pill-btn" id="btnGuideTop" onclick="toggleGuide(true)">? Гід</button>
         <button class="pill-btn" id="btnLang" onclick="toggleLang()">EN</button>
         <button class="pill-btn" id="btnTheme" onclick="toggleTheme()">🌙</button>
       </div>
@@ -549,21 +650,65 @@
       <div class="hero">
         <div class="hero-kicker" id="heroKicker">ШВИДКА ДОПОМОГА ДЛЯ РОЗУМУ · 3 ХВИЛИНИ</div>
         <h1 id="heroTitle">Що відбувається в голові просто зараз?</h1>
-        <p id="heroDesc">Обери свій стан нижче — і відкрий точну візуальну карту, щоб за 3 хвилини приборкати шум і знайти спокійний крок.</p>
+        <p id="heroDesc">Обери свій стан нижче — або напиши його своїми словами. Додаток одразу відкриє точну візуальну карту, щоб за 3 хвилини приборкати шум і знайти спокійний крок.</p>
         <div class="hero-actions">
-          <button class="btn-gold" onclick="openRandomMap()" id="btnRandom">🧭 Випадкова карта дня</button>
-          <button class="btn-outline" onclick="switchTab('library')" id="btnAllMaps">Усі 50 карт →</button>
+          <button class="btn-gold" onclick="scrollToStates()" id="btnPickState">👇 Обрати свій стан</button>
+          <button class="btn-outline" onclick="toggleGuide()" id="btnHowTo">❓ Як користуватися (3 хв)</button>
+        </div>
+      </div>
+
+      <div class="guide-panel" id="guidePanel">
+        <div class="guide-head">
+          <div>
+            <div class="map-eyebrow" id="guideKicker">ІНСТРУКЦІЯ · ПОЧНИ ТУТ</div>
+            <h2 class="serif" style="font-size:23px; margin-top:2px;" id="guideTitle">Як користуватися «Атласом ясності»</h2>
+          </div>
+          <button class="btn-back" onclick="toggleGuide(false)" id="btnHideGuide">Зрозуміло ✕</button>
+        </div>
+        <div class="guide-steps">
+          <div class="g-step">
+            <div class="g-step-num" id="gs1Num">КРОК 1 · СТАН</div>
+            <div id="gs1Txt">Обери картку свого стану нижче. Якщо твого стану немає у списку — напиши 1–2 слова у полі під станами, і Атлас сам підбере карту.</div>
+          </div>
+          <div class="g-step">
+            <div class="g-step-num" id="gs2Num">КРОК 2 · 3 ХВИЛИНИ</div>
+            <div id="gs2Txt">Розглянь схему, ввімкни за бажанням м’який таймер на 3 хвилини та заповни 3 короткі кроки прямо на екрані.</div>
+          </div>
+          <div class="g-step">
+            <div class="g-step-num" id="gs3Num">КРОК 3 · ЯСНІСТЬ</div>
+            <div id="gs3Txt">Оціни рівень тиші після вправи й натисни «Зберегти» — твої записи лишаються 100% приватно тільки на твоєму пристрої.</div>
+          </div>
+        </div>
+        <div class="guide-tabs-expl">
+          <div id="ge1">🧭 <strong>Стани:</strong> головний навігатор під твій теперішній стан.</div>
+          <div id="ge2">📚 <strong>50 карт:</strong> повна бібліотека всіх карт із книги (пошук і розділи).</div>
+          <div id="ge3">📊 <strong>Радар:</strong> аудит 6 сфер життя, трекер тиші та архів твоїх записів.</div>
+          <div id="ge4">📖 <strong>Про Атлас:</strong> про авторку, друковані книги та приватність.</div>
         </div>
       </div>
 
       <div class="stats-strip">
         <div class="stat-box"><div class="stat-val" id="stDone">0/50</div><div class="stat-lbl" id="lblDone">Карт пройдено</div></div>
         <div class="stat-box"><div class="stat-val" id="stStreak">0</div><div class="stat-lbl" id="lblStreak">Днів тиші</div></div>
-        <div class="stat-box"><div class="stat-val" id="stDrop">—</div><div class="stat-lbl" id="lblDrop">Сер. зсув ясності</div></div>
+        <div class="stat-box"><div class="stat-val" id="stDrop">—</div><div class="stat-lbl" id="lblDrop">Сер. ясність після</div></div>
       </div>
 
-      <div class="sec-head"><h2 id="triageHeading">Навігатор станів</h2></div>
+      <div class="sec-head" id="statesAnchor">
+        <h2 id="triageHeading">Навігатор станів (натисни на свій)</h2>
+      </div>
       <div class="triage-grid" id="triageGrid"></div>
+
+      <div class="custom-state-panel">
+        <div class="map-eyebrow" id="custEyebrow">НЕ ЗНАЙШЛА СВОГО СТАНУ ВИЩЕ?</div>
+        <h3 class="serif" style="font-size:23px; margin:3px 0 6px;" id="custTitle">Опиши 1–2 словами, що зараз відчуваєш</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:11px;" id="custSub">Наприклад: образа, злість, самотність, провина, гроші, конфлікт, втома, безсоння, ревнощі, страх — Атлас миттєво підбере 2–3 найточніші карти.</p>
+        <input type="search" id="customStateInput" class="search-input" style="margin-bottom:0;" placeholder="Напиши свій стан або думку..." oninput="renderCustomMatches()" />
+        <div class="custom-results" id="customResults"></div>
+        <div class="fallback-row">
+          <button class="btn-gold" onclick="openMap(1)" id="btnFogStart">🌫️ У голові туман / Не знаю, що відчуваю → Карта #01</button>
+          <button class="btn-soft" onclick="openRandomMap()" id="btnRandomSoft">🎲 Немає гострої проблеми — карта дня</button>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 2: ALL 50 MAPS LIBRARY -->
@@ -744,12 +889,28 @@
     const UI = {
       ua: {
         brandTitle: 'Атлас ясності', brandSub: '50 візуальних карт · 3 хв',
+        btnGuideTop: '? Гід',
         heroKicker: 'ШВИДКА ДОПОМОГА ДЛЯ РОЗУМУ · 3 ХВИЛИНИ',
         heroTitle: 'Що відбувається в голові просто зараз?',
-        heroDesc: 'Обери свій стан нижче — і відкрий точну візуальну карту, щоб за 3 хвилини приборкати шум і знайти спокійний крок.',
-        btnRandom: '🧭 Випадкова карта дня', btnAllMaps: 'Усі 50 карт →',
+        heroDesc: 'Обери свій стан нижче — або напиши його своїми словами. Додаток одразу відкриє точну візуальну карту, щоб за 3 хвилини приборкати шум і знайти спокійний крок.',
+        btnPickState: '👇 Обрати свій стан', btnHowTo: '❓ Як користуватися (3 хв)',
+        guideKicker: 'ІНСТРУКЦІЯ · ПОЧНИ ТУТ', guideTitle: 'Як користуватися «Атласом ясності»', btnHideGuide: 'Зрозуміло ✕',
+        gs1Num: 'КРОК 1 · СТАН', gs1Txt: 'Обери картку свого стану нижче. Якщо твого стану немає у списку — напиши 1–2 слова у полі під станами, і Атлас сам підбере карту.',
+        gs2Num: 'КРОК 2 · 3 ХВИЛИНИ', gs2Txt: 'Розглянь схему, ввімкни за бажанням м’який таймер на 3 хвилини та заповни 3 короткі кроки прямо на екрані.',
+        gs3Num: 'КРОК 3 · ЯСНІСТЬ', gs3Txt: 'Оціни рівень тиші після вправи й натисни «Зберегти» — твої записи лишаються 100% приватно тільки на твоєму пристрої.',
+        ge1: '🧭 <strong>Стани:</strong> головний навігатор під твій теперішній стан.',
+        ge2: '📚 <strong>50 карт:</strong> повна бібліотека всіх карт із книги (пошук і розділи).',
+        ge3: '📊 <strong>Радар:</strong> аудит 6 сфер життя, трекер тиші та архів твоїх записів.',
+        ge4: '📖 <strong>Про Атлас:</strong> про авторку, друковані книги та приватність.',
+        custEyebrow: 'НЕ ЗНАЙШЛА СВОГО СТАНУ ВИЩЕ?', custTitle: 'Опиши 1–2 словами, що зараз відчуваєш',
+        custSub: 'Наприклад: образа, злість, самотність, провина, гроші, конфлікт, втома, безсоння, ревнощі, страх — Атлас миттєво підбере 2–3 найточніші карти.',
+        custPh: 'Напиши свій стан або думку...',
+        btnFogStart: '🌫️ У голові туман / Не знаю, що відчуваю → Карта #01',
+        btnRandomSoft: '🎲 Немає гострої проблеми — карта дня',
+        custNone: 'Не знайшли прямого збігу — але спробуй універсальну Карту #01 «Вивантаження шуму», вона ідеально підходить для будь-якого незрозумілого стану!',
+        openWord: 'Відкрити →',
         lblDone: 'Карт пройдено', lblStreak: 'Днів тиші', lblDrop: 'Сер. ясність після',
-        triageHeading: 'Навігатор станів (12 ситуацій)',
+        triageHeading: 'Навігатор станів (натисни на свій)',
         libHeading: 'Усі 50 візуальних карт', searchPh: 'Пошук карти за темою або словом...',
         allChip: 'Усі (50)', favChip: '★ Обране', doneChip: '✓ Пройдені', chPrefix: 'Розд.',
         btnBack: '← Назад', start: 'Старт', pause: 'Пауза', wsTitle: '3-хвилинний інтерактивний розбір',
@@ -779,12 +940,28 @@
       },
       en: {
         brandTitle: 'The Atlas of Clarity', brandSub: '50 Visual Maps · 3 Min',
+        btnGuideTop: '? Guide',
         heroKicker: '3-MINUTE MENTAL CLARITY TOOLKIT',
         heroTitle: 'What is happening in your mind right now?',
-        heroDesc: 'Tap what feels loudest below to jump straight to a custom visual mental map, quiet mental noise, and choose one calm next step.',
-        btnRandom: '🧭 Daily Random Map', btnAllMaps: 'Browse All 50 →',
+        heroDesc: 'Tap how you feel below—or type it in your own words. The app opens a focused visual mental map to quiet mental noise and find one calm step in 3 minutes.',
+        btnPickState: '👇 Choose My State', btnHowTo: '❓ How to Use (3 Min)',
+        guideKicker: 'QUICK GUIDE · START HERE', guideTitle: 'How to Use The Atlas of Clarity', btnHideGuide: 'Got it ✕',
+        gs1Num: 'STEP 1 · YOUR STATE', gs1Txt: 'Tap the card that matches what feels loudest right now—or type 1–2 words below the list if your exact feeling isn’t listed.',
+        gs2Num: 'STEP 2 · 3 MINUTES', gs2Txt: 'Explore the visual diagram, optionally start the gentle 3-minute timer, and fill in 3 short steps right on your screen.',
+        gs3Num: 'STEP 3 · CLARITY', gs3Txt: 'Rate your calm after the exercise and tap Save—everything stays 100% private on your own device.',
+        ge1: '🧭 <strong>Triage:</strong> start here whenever your mind feels loud or stuck.',
+        ge2: '📚 <strong>50 Maps:</strong> full browsable library of all 50 maps from the book.',
+        ge3: '📊 <strong>Radar:</strong> 6-axis life clarity audit, 30-day streak & saved journal.',
+        ge4: '📖 <strong>About:</strong> author info, printed cream-paper books & privacy.',
+        custEyebrow: 'DON’T SEE YOUR EXACT STATE ABOVE?', custTitle: 'Describe what you feel in 1–2 words',
+        custSub: 'For example: anger, hurt, lonely, guilt, money, conflict, tired, insomnia, jealousy, fear—Atlas instantly recommends your best 2–3 maps.',
+        custPh: 'Type your feeling or thought...',
+        btnFogStart: '🌫️ Just mental fog / Not sure what I feel → Map #01',
+        btnRandomSoft: '🎲 No urgent issue — open Daily Map',
+        custNone: 'No exact word match—start with our universal Map #01 (Brain Dump), built for any unnamed or foggy state!',
+        openWord: 'Open →',
         lblDone: 'Maps Done', lblStreak: 'Quiet Days', lblDrop: 'Avg. Clarity After',
-        triageHeading: 'Emergency Triage Navigator',
+        triageHeading: 'Emergency Triage Navigator (tap yours)',
         libHeading: 'All 50 Visual Mental Maps', searchPh: 'Search maps by topic or keyword...',
         allChip: 'All (50)', favChip: '★ Saved', doneChip: '✓ Completed', chPrefix: 'Ch.',
         btnBack: '← Back', start: 'Start', pause: 'Pause', wsTitle: '3-Minute Interactive Worksheet',
@@ -1073,6 +1250,98 @@
       return `<svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
     }
 
+    function toggleGuide(forceShow) {
+      const p = document.getElementById('guidePanel');
+      if (currentTab !== 'triage') switchTab('triage');
+      const shouldShow = (typeof forceShow === 'boolean') ? forceShow : (p.style.display === 'none');
+      p.style.display = shouldShow ? 'block' : 'none';
+      state.guideHidden = !shouldShow;
+      persist();
+      if (shouldShow) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function scrollToStates() {
+      const el = document.getElementById('statesAnchor');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const EMOTION_INDEX = [
+      { keys: ['злість','гнів','бісить','дратує','агрес','злюсь','anger','angry','mad','rage','irritat','annoy'], ids: [10, 12, 34] },
+      { keys: ['образ','боляче','кривд','зрад','hurt','resent','betray','offend'], ids: [12, 33, 38] },
+      { keys: ['самот','ізол','нікому','lonely','alone','isolat'], ids: [36, 40, 46] },
+      { keys: ['провин','винн','сором','соромно','guilt','shame','regret','помилк','mistake'], ids: [11, 21, 41] },
+      { keys: ['страх','боюс','панік','тривог','ляка','fear','panic','anxi','scared','worry'], ids: [3, 6, 9] },
+      { keys: ['сон','безсон','заснут','вночі','ніч','sleep','insomnia','night','awake'], ids: [1, 4, 48] },
+      { keys: ['грош','фінанс','робот','карєр','money','financ','work','career','job'], ids: [18, 22, 24] },
+      { keys: ['конфлікт','сварк','стосунк','партнер','чоловік','дружин','conflict','fight','argument','relationship','partner'], ids: [33, 34, 35] },
+      { keys: ['втом','вигор','знесил','нема сил','виснаж','tired','exhaust','burnout','drain','energy'], ids: [25, 29, 44] },
+      { keys: ['ревнощ','заздр','порівн','jealous','envy','compar'], ids: [39, 43, 47] },
+      { keys: ['сум','порожн','апат','депрес','нічого не хоч','sad','empty','numb','apathy','meaning'], ids: [45, 46, 50] },
+      { keys: ['критик','осуд','самокрит','недостат','critic','judge','impostor','enough'], ids: [7, 13, 42] },
+      { keys: ['відклад','прокраст','лінь','не можу поч','procrastin','stuck','start','lazy'], ids: [23, 27, 28] },
+      { keys: ['вибір','рішен','сумнів','вагаюс','decision','choice','doubt','unsure'], ids: [16, 17, 19] },
+      { keys: ['меж','відмов','ні','навантаж','boundar','say no','overwhelm','people pleas'], ids: [32, 35, 37] },
+      { keys: ['перфекц','ідеальн','контрол','perfect','control'], ids: [2, 15, 26] },
+      { keys: ['туман','каша','хаос','не знаю','шум','fog','chaos','noise','confus','overthink'], ids: [1, 2, 5] }
+    ];
+
+    function renderCustomMatches() {
+      const raw = (document.getElementById('customStateInput')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('customResults');
+      if (!box) return;
+      if (!raw) { box.innerHTML = ''; return; }
+
+      const lang = state.lang;
+      const t = UI[lang];
+      const scores = new Map();
+      const words = raw.split(/[\s,;]+/).filter(w => w.length >= 2);
+
+      // 1. Clinical emotion dictionary matches (highest priority)
+      for (const rule of EMOTION_INDEX) {
+        for (const k of rule.keys) {
+          if (raw.includes(k) || words.some(w => k.startsWith(w) || w.includes(k))) {
+            rule.ids.forEach((id, idx) => {
+              scores.set(id, (scores.get(id) || 0) + (12 - idx * 2));
+            });
+          }
+        }
+      }
+
+      // 2. Full-text search across all 50 maps (UA + EN titles, subtitles, why, shift)
+      for (const m of ALL_MAPS) {
+        const hay = `${m.ua.title} ${m.ua.sub} ${m.ua.why} ${m.en.title} ${m.en.sub} ${m.en.why}`.toLowerCase();
+        for (const w of words) {
+          if (hay.includes(w)) scores.set(m.id, (scores.get(m.id) || 0) + 4);
+        }
+      }
+
+      const ranked = [...scores.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([id]) => MAPS_BY_ID[id])
+        .filter(Boolean);
+
+      if (!ranked.length) {
+        box.innerHTML = `<div class="custom-match" onclick="openMap(1)">
+          <div>
+            <div style="font-size:12.5px;color:var(--muted);">${esc(t.custNone)}</div>
+          </div>
+          <span style="font-size:12.5px;font-weight:700;color:var(--gold);white-space:nowrap;">${esc(t.openWord)}</span>
+        </div>`;
+        return;
+      }
+
+      box.innerHTML = ranked.map(m => `
+        <div class="custom-match" onclick="openMap(${m.id})">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--gold);">${t.cardWord} #${String(m.id).padStart(2,'0')}</div>
+            <div style="font-weight:700;font-size:14.5px;">${esc(m[lang].title)}</div>
+            <div style="font-size:12.5px;color:var(--muted);">${esc(m[lang].sub)}</div>
+          </div>
+          <span style="font-size:12.5px;font-weight:700;color:var(--gold);white-space:nowrap;">${esc(t.openWord)}</span>
+        </div>
+      `).join('');
+    }
+
     function renderTriage() {
       const lang = state.lang;
       const items = DATA.meta[lang].triage;
@@ -1082,18 +1351,25 @@
       const vals = Object.values(state.entries).map(e => Number(e.after || 0)).filter(Boolean);
       document.getElementById('stDrop').textContent = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) + '/10' : '—';
 
-      document.getElementById('triageGrid').innerHTML = items.map(it => `
-        <div class="triage-card">
+      const gp = document.getElementById('guidePanel');
+      if (gp) gp.style.display = state.guideHidden ? 'none' : 'block';
+
+      document.getElementById('triageGrid').innerHTML = items.map(it => {
+        const primaryId = it.ids[0] || 1;
+        return `
+        <div class="triage-card" onclick="openMap(${primaryId})">
           <div class="triage-q">${esc(it.label)}</div>
           <div class="triage-chips">
             ${it.ids.map(id => {
               const m = MAPS_BY_ID[id];
               const title = m ? m[lang].title : '#' + id;
-              return `<button class="map-chip" onclick="openMap(${id})">#${id} · ${esc(title.slice(0, 26))}${title.length>26?'…':''}</button>`;
+              return `<button class="map-chip" onclick="event.stopPropagation();openMap(${id})">#${id} · ${esc(title.slice(0, 26))}${title.length>26?'…':''}</button>`;
             }).join('')}
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
+      renderCustomMatches();
     }
 
     function renderLibrary() {
@@ -1352,7 +1628,9 @@
       const t = UI[state.lang];
       document.documentElement.lang = state.lang === 'ua' ? 'uk' : 'en';
       document.getElementById('btnLang').textContent = state.lang === 'ua' ? 'EN' : 'UA';
-      ['brandTitle','brandSub','heroKicker','heroTitle','heroDesc','btnRandom','btnAllMaps',
+      ['brandTitle','brandSub','btnGuideTop','heroKicker','heroTitle','heroDesc','btnPickState','btnHowTo',
+       'guideKicker','guideTitle','btnHideGuide','gs1Num','gs1Txt','gs2Num','gs2Txt','gs3Num','gs3Txt',
+       'custEyebrow','custTitle','custSub','btnFogStart','btnRandomSoft',
        'lblDone','lblStreak','lblDrop','triageHeading','libHeading','btnBack','wsTitle',
        'lblNoiseBefore','lblClarityAfter','btnSaveMap','radEyebrow','radTitle','radSub',
        'btnBaseline','trkEyebrow','trkTitle','trkSub','jrnTitle','btnExport',
@@ -1361,7 +1639,13 @@
          const el = document.getElementById(id);
          if (el && t[id]) el.textContent = t[id];
       });
+      ['ge1','ge2','ge3','ge4'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && t[id]) el.innerHTML = t[id];
+      });
       document.getElementById('searchInput').placeholder = t.searchPh;
+      const csi = document.getElementById('customStateInput');
+      if (csi) csi.placeholder = t.custPh;
       document.getElementById('btnPrevMap').textContent = t.prev;
       document.getElementById('btnNextMap').textContent = t.next;
       renderTimer();
