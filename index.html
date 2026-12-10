@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Атлас ясності · The Atlas of Clarity — 50 Visual Mental Maps</title>
+  <meta name="description" content="50 interactive visual mental maps to stop overthinking, quiet mental noise, and make clear decisions in 3 minutes. By clinical psychologist Kateryna Osinchuk." />
+  <meta name="theme-color" content="#132030" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Атлас ясності · The Atlas of Clarity App" />
+  <meta property="og:description" content="50 інтерактивних карт мислення + 3-хвилинний розбір + 6-осьовий радар ясності." />
+  <meta property="og:image" content="og-cover.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #132030;
+      --navy-2: #1C2E44;
+      --gold: #C69B56;
+      --gold-soft: #E5C891;
+      --bg: #F6F2E9;
+      --surface: #FFFDF8;
+      --surface-2: #F1ECE0;
+      --border: #DFD5C3;
+      --ink: #1B2430;
+      --muted: #5C6673;
+      --accent-bg: #132030;
+      --accent-ink: #FBF8F1;
+      --diag-bg: #FFFDF8;
+      --diag-fill: #EFE9DC;
+      --diag-stroke: #1B2430;
+      --diag-dark: #132030;
+      --diag-dark-txt: #FBF8F1;
+      --shadow: 0 8px 28px rgba(19, 32, 48, 0.08);
+    }
+    [data-theme="night"] {
+      --bg: #0D1622;
+      --surface: #152233;
+      --surface-2: #1C2D42;
+      --border: #2B3F59;
+      --ink: #F3EFE6;
+      --muted: #A4B2C4;
+      --accent-bg: #C69B56;
+      --accent-ink: #101A27;
+      --diag-bg: #111C2A;
+      --diag-fill: #1D2E44;
+      --diag-stroke: #E5C891;
+      --diag-dark: #C69B56;
+      --diag-dark-txt: #101A27;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.55;
+      transition: background 0.22s ease, color 0.22s ease;
+      padding-bottom: 84px;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(19, 32, 48, 0.96);
+      backdrop-filter: blur(10px);
+      color: #FBF8F1;
+      border-bottom: 1px solid rgba(205, 169, 108, 0.28);
+      padding: 11px 16px;
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(229, 200, 145, 0.5);
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.05;
+    }
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+    .top-controls { display: flex; align-items: center; gap: 6px; }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FBF8F1;
+      border: 1px solid rgba(229, 200, 145, 0.35);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill-btn:hover { background: rgba(205, 169, 108, 0.24); }
+    .pill-btn.active { background: var(--gold); color: #132030; border-color: var(--gold); }
+
+    /* Main Container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+    }
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(145deg, #132030 0%, #1E324A 60%, #101B29 100%);
+      color: #FBF8F1;
+      border-radius: 18px;
+      padding: 24px 22px;
+      border: 1px solid rgba(205, 169, 108, 0.35);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+    .hero p { font-size: 14px; color: rgba(251, 248, 241, 0.86); max-width: 560px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .btn-gold {
+      background: var(--gold);
+      color: #132030;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FBF8F1;
+      border: 1px solid rgba(229, 200, 145, 0.45);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-val { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700; color: var(--gold); line-height: 1.1; }
+    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    /* Section Titles */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 6px 0 12px;
+    }
+    .sec-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* Triage Grid */
+    .triage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .triage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 13px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .triage-q { font-size: 14px; font-weight: 600; line-height: 1.38; }
+    .triage-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .map-chip {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .map-chip:hover { background: var(--gold); color: #132030; border-color: var(--gold); }
+
+    /* Library Search & Filters */
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 14.5px;
+      font-family: inherit;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .f-chip {
+      white-space: nowrap;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .f-chip.active { background: var(--accent-bg); color: var(--accent-ink); border-color: var(--accent-bg); }
+
+    .maps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .map-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .mc-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.7px; }
+    .mc-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 700; line-height: 1.18; }
+    .mc-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .mc-badges { display: flex; gap: 6px; font-size: 12px; }
+
+    /* Detail View */
+    .detail-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-back {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .timer-pill button {
+      background: var(--gold);
+      color: #132030;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .card-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .map-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); }
+    .map-h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 31px; font-weight: 700; line-height: 1.12; margin: 4px 0 6px; }
+    .map-lead { font-size: 14px; color: var(--muted); font-style: italic; margin-bottom: 14px; }
+
+    .diagram-frame {
+      background: var(--diag-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      margin: 12px 0 16px;
+    }
+    .diagram-frame svg { width: 100%; height: auto; display: block; }
+
+    .why-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      font-size: 13.8px;
+    }
+    .why-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 1.3px; color: var(--gold); margin-bottom: 4px; text-transform: uppercase; }
+    .shift-box {
+      background: #132030;
+      color: #FBF8F1;
+      border: 1px solid rgba(205, 169, 108, 0.45);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+    .shift-box .why-lbl { color: var(--gold-soft); }
+    .shift-quote { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-style: italic; line-height: 1.35; }
+
+    /* Interactive 3-Min Worksheet */
+    .ws-step { margin-bottom: 16px; }
+    .ws-step-lbl { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 5px; }
+    .ws-prompt { font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+    textarea.ws-ta, input.ws-in {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    textarea.ws-ta:focus, input.ws-in:focus { border-color: var(--gold); }
+    .canvas-grid { display: grid; gap: 10px; }
+    .canvas-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .canvas-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .canvas-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+    }
+    .canvas-hdr { font-size: 11.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+
+    .sliders-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 13px;
+      margin: 14px 0;
+    }
+    .sl-box label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .save-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+
+    /* Radar & Tracker */
+    .radar-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+    .streak-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-top: 12px; }
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .day-cell.done { background: var(--gold); color: #132030; border-color: var(--gold); }
+    .entry-item {
+      border-top: 1px solid var(--border);
+      padding: 11px 0;
+      cursor: pointer;
+    }
+    .entry-item:first-child { border-top: none; }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(19, 32, 48, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(205, 169, 108, 0.3);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: rgba(251, 248, 241, 0.68);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn.active { color: var(--gold-soft); background: rgba(205, 169, 108, 0.14); }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #132030;
+      color: #FBF8F1;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 680px) {
+      .triage-grid, .maps-grid, .canvas-grid.cols-2, .canvas-grid.cols-3, .sliders-row, .radar-wrap {
+        grid-template-columns: 1fr;
+      }
+      .streak-grid { grid-template-columns: repeat(6, 1fr); }
+      .hero h1 { font-size: 26px; }
+      .map-h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('triage')">
+        <img src="icon-192.png" alt="Compass" class="brand-icon" />
+        <div>
+          <div class="brand-title" id="brandTitle">Атлас ясності</div>
+          <div class="brand-sub" id="brandSub">50 візуальних карт · 3 хв</div>
+        </div>
+      </div>
+      <div class="top-controls">
+        <button class="pill-btn" id="btnLang" onclick="toggleLang()">EN</button>
+        <button class="pill-btn" id="btnTheme" onclick="toggleTheme()">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: EMERGENCY TRIAGE -->
+    <section id="view-triage" class="view active">
+      <div class="hero">
+        <div class="hero-kicker" id="heroKicker">ШВИДКА ДОПОМОГА ДЛЯ РОЗУМУ · 3 ХВИЛИНИ</div>
+        <h1 id="heroTitle">Що відбувається в голові просто зараз?</h1>
+        <p id="heroDesc">Обери свій стан нижче — і відкрий точну візуальну карту, щоб за 3 хвилини приборкати шум і знайти спокійний крок.</p>
+        <div class="hero-actions">
+          <button class="btn-gold" onclick="openRandomMap()" id="btnRandom">🧭 Випадкова карта дня</button>
+          <button class="btn-outline" onclick="switchTab('library')" id="btnAllMaps">Усі 50 карт →</button>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box"><div class="stat-val" id="stDone">0/50</div><div class="stat-lbl" id="lblDone">Карт пройдено</div></div>
+        <div class="stat-box"><div class="stat-val" id="stStreak">0</div><div class="stat-lbl" id="lblStreak">Днів тиші</div></div>
+        <div class="stat-box"><div class="stat-val" id="stDrop">—</div><div class="stat-lbl" id="lblDrop">Сер. зсув ясності</div></div>
+      </div>
+
+      <div class="sec-head"><h2 id="triageHeading">Навігатор станів</h2></div>
+      <div class="triage-grid" id="triageGrid"></div>
+    </section>
+
+    <!-- TAB 2: ALL 50 MAPS LIBRARY -->
+    <section id="view-library" class="view">
+      <div class="sec-head"><h2 id="libHeading">Усі 50 візуальних карт</h2></div>
+      <input type="search" id="searchInput" class="search-input" placeholder="Пошук карти за темою або словом..." oninput="renderLibrary()" />
+      <div class="filter-row" id="chapterFilters"></div>
+      <div class="maps-grid" id="mapsGrid"></div>
+    </section>
+
+    <!-- TAB 3: MAP DETAIL & 3-MINUTE INTERACTIVE WORKSHEET -->
+    <section id="view-detail" class="view">
+      <div class="detail-bar">
+        <button class="btn-back" onclick="goBack()" id="btnBack">← Назад</button>
+        <div class="timer-pill">
+          <span id="timerDisplay">03:00</span>
+          <button id="timerToggle" onclick="toggleTimer()">Старт</button>
+          <button onclick="resetTimer()">↺</button>
+        </div>
+        <button class="btn-back" id="btnFav" onclick="toggleFav()">☆</button>
+      </div>
+
+      <div class="card-panel">
+        <div class="map-eyebrow" id="detEyebrow">КАРТА #01 ІЗ 50</div>
+        <h1 class="map-h1" id="detTitle"></h1>
+        <div class="map-lead" id="detSub"></div>
+        <div class="diagram-frame" id="detSvgWrap"></div>
+        <div class="why-box">
+          <div class="why-lbl" id="detWhyLbl">ЧОМУ МОЗОК ЗАСТРЯГАЄ ТУТ</div>
+          <div id="detWhy"></div>
+        </div>
+        <div class="shift-box">
+          <div class="why-lbl" id="detShiftLbl">КЛЮЧОВИЙ ЗСУВ</div>
+          <div class="shift-quote" id="detShift"></div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="sec-head" style="margin-top:0;"><h2 id="wsTitle">3-хвилинний інтерактивний розбір</h2></div>
+        <div class="ws-step">
+          <div class="ws-step-lbl" id="wsStep1Lbl"></div>
+          <div class="ws-prompt" id="wsP1"></div>
+          <textarea class="ws-ta" id="wsIn1" rows="2"></textarea>
+        </div>
+        <div class="ws-step">
+          <div class="ws-step-lbl" id="wsStep2Lbl"></div>
+          <div class="canvas-grid" id="wsCanvas"></div>
+        </div>
+        <div class="ws-step">
+          <div class="ws-step-lbl" id="wsStep3Lbl"></div>
+          <div class="ws-prompt" id="wsP3"></div>
+          <textarea class="ws-ta" id="wsIn3" rows="2"></textarea>
+        </div>
+
+        <div class="sliders-row">
+          <div class="sl-box">
+            <label><span id="lblNoiseBefore">Шум до:</span> <span id="valBefore">7 / 10</span></label>
+            <input type="range" id="slBefore" min="1" max="10" value="7" oninput="updateSliders()" />
+          </div>
+          <div class="sl-box">
+            <label><span id="lblClarityAfter">Ясність після:</span> <span id="valAfter">8 / 10</span></label>
+            <input type="range" id="slAfter" min="1" max="10" value="8" oninput="updateSliders()" />
+          </div>
+        </div>
+
+        <div class="save-row">
+          <button class="btn-gold" onclick="saveCurrentMap()" id="btnSaveMap">✓ Зберегти розбір у щоденник</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-back" onclick="navMap(-1)" id="btnPrevMap">← Попередня</button>
+            <button class="btn-back" onclick="navMap(1)" id="btnNextMap">Наступна →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RADAR & PROGRESS -->
+    <section id="view-radar" class="view">
+      <div class="card-panel">
+        <div class="map-eyebrow" id="radEyebrow">6-ОСЬОВИЙ АУДИТ ЯСНОСТІ</div>
+        <h2 class="serif" style="font-size:28px; margin:4px 0 6px;" id="radTitle">Твій радар ментальної ясності</h2>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;" id="radSub">Оціни кожну сферу від 1 до 10. Зафіксуй «Точку старту», щоб бачити свій реальний прогрес!</p>
+        <div class="radar-wrap">
+          <div id="radarSvgWrap"></div>
+          <div id="radarSliders"></div>
+        </div>
+        <div class="save-row" style="margin-top:16px;">
+          <button class="btn-gold" onclick="saveRadarBaseline()" id="btnBaseline">📍 Зафіксувати як «Точку старту»</button>
+          <span style="font-size:12px; color:var(--muted);" id="baselineHint"></span>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="map-eyebrow" id="trkEyebrow">30-ДЕННИЙ ТРЕКЕР ТИШІ</div>
+        <h2 class="serif" style="font-size:25px; margin:4px 0 4px;" id="trkTitle">30 днів 3-хвилинної ясності</h2>
+        <p style="font-size:13px; color:var(--muted);" id="trkSub">Натискай клітинку щодня або зберігай будь-яку карту — день зафарбується автоматично.</p>
+        <div class="streak-grid" id="streakGrid"></div>
+      </div>
+
+      <div class="card-panel">
+        <div class="sec-head" style="margin-top:0;">
+          <h2 id="jrnTitle">Мої збережені розбори</h2>
+          <button class="btn-back" onclick="exportJournal()" id="btnExport">⬇ Експорт JSON</button>
+        </div>
+        <div id="journalList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ABOUT & PRINT BOOKS -->
+    <section id="view-about" class="view">
+      <div class="hero">
+        <div class="hero-kicker" id="abtKicker">АВТОРКА · КЛІНІЧНИЙ ПСИХОЛОГ</div>
+        <h1 id="abtName">Катерина Осінчук</h1>
+        <p id="abtBio">Клінічний психолог та авторка візуальних психологічних практикумів, які поєднують доказові методи КПТ, ACT, тілесні практики та чисту архітектурну естетику.</p>
+        <div class="hero-actions" id="pwaInstallWrap" style="display:none;">
+          <button class="btn-gold" onclick="triggerInstall()" id="btnInstall">📲 Встановити як додаток на телефон</button>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="map-eyebrow" id="bkEyebrow">ДРУКОВАНІ КНИГИ НА AMAZON (КРЕМОВИЙ ПАПІР)</div>
+        <h2 class="serif" style="font-size:26px; margin:4px 0 12px;" id="bkTitle">Любите писати ручкою на теплому папері?</h2>
+        <div id="booksLinks" style="display:grid; gap:10px;"></div>
+      </div>
+
+      <div class="card-panel">
+        <div class="map-eyebrow" id="prvEyebrow">100% ПРИВАТНІСТЬ</div>
+        <p style="font-size:13.8px; color:var(--muted); margin-top:6px;" id="prvTxt">
+          Усі ваші записи, оцінки та радар ясності зберігаються виключно локально в пам'яті вашого пристрою. Жодне слово не передається на сторонні сервери. Додаток не замінює професійну психотерапію чи медичну допомогу.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="tab-triage" onclick="switchTab('triage')"><span class="ico">🧭</span><span id="navTriage">Стани</span></button>
+    <button class="nav-btn" id="tab-library" onclick="switchTab('library')"><span class="ico">📚</span><span id="navLib">50 карт</span></button>
+    <button class="nav-btn" id="tab-radar" onclick="switchTab('radar')"><span class="ico">📊</span><span id="navRadar">Радар</span></button>
+    <button class="nav-btn" id="tab-about" onclick="switchTab('about')"><span class="ico">📖</span><span id="navAbout">Про Атлас</span></button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="atlas_data.js"></script>
+  <script>
+    const DATA = window.ATLAS_DATA;
+    const ALL_MAPS = DATA.chapters.flatMap(c => c.maps);
+    const MAPS_BY_ID = Object.fromEntries(ALL_MAPS.map(m => [m.id, m]));
+
+    const STORE_KEY = 'atlas_clarity_state_v1';
+    let state = loadState();
+    let currentTab = 'triage';
+    let lastListTab = 'triage';
+    let currentMapId = 1;
+    let activeChapter = 'all';
+    let timerSec = 180;
+    let timerHandle = null;
+    let deferredPrompt = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        lang: 'ua',
+        theme: 'paper',
+        entries: {},
+        favs: [],
+        streak: [],
+        radar: [5, 5, 5, 5, 5, 5],
+        baseline: null
+      };
+    }
+    function persist() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const UI = {
+      ua: {
+        brandTitle: 'Атлас ясності', brandSub: '50 візуальних карт · 3 хв',
+        heroKicker: 'ШВИДКА ДОПОМОГА ДЛЯ РОЗУМУ · 3 ХВИЛИНИ',
+        heroTitle: 'Що відбувається в голові просто зараз?',
+        heroDesc: 'Обери свій стан нижче — і відкрий точну візуальну карту, щоб за 3 хвилини приборкати шум і знайти спокійний крок.',
+        btnRandom: '🧭 Випадкова карта дня', btnAllMaps: 'Усі 50 карт →',
+        lblDone: 'Карт пройдено', lblStreak: 'Днів тиші', lblDrop: 'Сер. ясність після',
+        triageHeading: 'Навігатор станів (12 ситуацій)',
+        libHeading: 'Усі 50 візуальних карт', searchPh: 'Пошук карти за темою або словом...',
+        allChip: 'Усі (50)', favChip: '★ Обране', doneChip: '✓ Пройдені', chPrefix: 'Розд.',
+        btnBack: '← Назад', start: 'Старт', pause: 'Пауза', wsTitle: '3-хвилинний інтерактивний розбір',
+        lblNoiseBefore: 'Шум до:', lblClarityAfter: 'Ясність після:',
+        btnSaveMap: '✓ Зберегти розбір у щоденник', prev: '← Попередня', next: 'Наступна →',
+        radEyebrow: '6-ОСЬОВИЙ АУДИТ ЯСНОСТІ', radTitle: 'Твій радар ментальної ясності',
+        radSub: 'Оціни кожну сферу від 1 до 10. Зафіксуй «Точку старту», щоб бачити свій реальний прогрес!',
+        btnBaseline: '📍 Зафіксувати як «Точку старту»',
+        trkEyebrow: '30-ДЕННИЙ ТРЕКЕР ТИШІ', trkTitle: '30 днів 3-хвилинної ясності',
+        trkSub: 'Натискай клітинку щодня або зберігай будь-яку карту — день зафарбується автоматично.',
+        jrnTitle: 'Мої збережені розбори', btnExport: '⬇ Експорт JSON', emptyJrn: 'Тут з’являться ваші збережені 3-хвилинні розбори. Відкрийте будь-яку карту й збережіть перший крок!',
+        abtKicker: 'АВТОРКА · КЛІНІЧНИЙ ПСИХОЛОГ', abtName: 'Катерина Осінчук',
+        abtBio: 'Клінічний психолог та авторка візуальних психологічних практикумів, які поєднують доказові методи КПТ, ACT, тілесні практики та чисту архітектурну естетику.',
+        bkEyebrow: 'ДРУКОВАНІ КНИГИ НА AMAZON (КРЕМОВИЙ ПАПІР)', bkTitle: 'Любите писати ручкою на теплому папері?',
+        prvEyebrow: '100% ПРИВАТНІСТЬ',
+        prvTxt: 'Усі ваші записи, оцінки та радар ясності зберігаються виключно локально в пам’яті вашого пристрою. Жодне слово не передається на сторонні сервери. Додаток не замінює професійну психотерапію.',
+        navTriage: 'Стани', navLib: '50 карт', navRadar: 'Радар', navAbout: 'Про Атлас',
+        savedToast: 'Розбір збережено у ваш приватний щоденник ✨', timerDone: '3 хвилини минули — зробіть спокійний видих ✨',
+        baseSaved: 'Точку старту зафіксовано!', cardWord: 'КАРТА', ofWord: 'ІЗ 50',
+        books: [
+          ['Атлас ясності (Українське видання · Amazon)', '124 стор. на кремовому папері · 50 карт і розворотів', 'https://www.amazon.com/dp/B0HV4J3KX8'],
+          ['The Atlas of Clarity (English Paperback · Amazon)', '124 Cream Pages · 50 Visual Mental Maps', 'https://www.amazon.com/dp/B0HV41S1TW'],
+          ['RESILIENCE PRO: 8-тижневий Щоденник Стійкості (UA)', '28 КПТ- та соматичних практик', 'https://www.amazon.com/dp/B0HTG2RSL6'],
+          ['Мій щоденник сну (UA)', '60 днів спокійних вечорів і трекер сну', 'https://www.amazon.com/dp/B0HTTFN8DK'],
+          ['Поруч у втраті — безкоштовний гід для українців 🤍', 'Вільне волонтерське видання онлайн + PDF', 'https://poruch-u-vtrati.netlify.app/']
+        ]
+      },
+      en: {
+        brandTitle: 'The Atlas of Clarity', brandSub: '50 Visual Maps · 3 Min',
+        heroKicker: '3-MINUTE MENTAL CLARITY TOOLKIT',
+        heroTitle: 'What is happening in your mind right now?',
+        heroDesc: 'Tap what feels loudest below to jump straight to a custom visual mental map, quiet mental noise, and choose one calm next step.',
+        btnRandom: '🧭 Daily Random Map', btnAllMaps: 'Browse All 50 →',
+        lblDone: 'Maps Done', lblStreak: 'Quiet Days', lblDrop: 'Avg. Clarity After',
+        triageHeading: 'Emergency Triage Navigator',
+        libHeading: 'All 50 Visual Mental Maps', searchPh: 'Search maps by topic or keyword...',
+        allChip: 'All (50)', favChip: '★ Saved', doneChip: '✓ Completed', chPrefix: 'Ch.',
+        btnBack: '← Back', start: 'Start', pause: 'Pause', wsTitle: '3-Minute Interactive Worksheet',
+        lblNoiseBefore: 'Noise before:', lblClarityAfter: 'Clarity after:',
+        btnSaveMap: '✓ Save Reflection to Journal', prev: '← Previous', next: 'Next →',
+        radEyebrow: '6-AXIS CLARITY AUDIT', radTitle: 'Your Mental Clarity Radar',
+        radSub: 'Rate each area from 1 to 10. Lock your Starting Baseline to track how your mind quiets over time.',
+        btnBaseline: '📍 Save as Starting Baseline',
+        trkEyebrow: '30-DAY QUIET MIND TRACKER', trkTitle: '30 Days of 3-Minute Clarity',
+        trkSub: 'Tap any day manually or complete any mental map to light up your daily streak automatically.',
+        jrnTitle: 'Saved Reflections', btnExport: '⬇ Export JSON', emptyJrn: 'Your saved 3-minute reflections will appear here. Open any map to log your first calm step!',
+        abtKicker: 'AUTHOR · CLINICAL PSYCHOLOGIST', abtName: 'Kateryna Osinchuk',
+        abtBio: 'Clinical psychologist and creator of visual therapeutic workbooks blending evidence-based CBT, ACT, somatic grounding, and calm architectural design.',
+        bkEyebrow: 'PAPERBACK EDITIONS ON AMAZON (CREAM PAPER)', bkTitle: 'Prefer writing by hand on warm cream paper?',
+        prvEyebrow: '100% PRIVATE BY DESIGN',
+        prvTxt: 'All your reflections, favorites, and radar scores stay strictly on your own device (localStorage). Nothing is uploaded to any server. This app is a self-reflection tool and not a substitute for therapy.',
+        navTriage: 'Triage', navLib: '50 Maps', navRadar: 'Radar', navAbout: 'About',
+        savedToast: 'Reflection saved privately on this device ✨', timerDone: '3 minutes complete — take one slow exhale ✨',
+        baseSaved: 'Starting baseline locked!', cardWord: 'MAP', ofWord: 'OF 50',
+        books: [
+          ['The Atlas of Clarity (English Paperback · Amazon)', '124 Warm Cream Pages · 50 Visual Mental Maps', 'https://www.amazon.com/dp/B0HV41S1TW'],
+          ['Атлас ясності (Ukrainian Paperback · Amazon)', '124 стор. кремового паперу · українською', 'https://www.amazon.com/dp/B0HV4J3KX8'],
+          ['RESILIENCE PRO: 8-Week Resilience Workbook (EN)', '28 Science-Backed CBT & Somatic Tools', 'https://www.amazon.com/dp/B0HTFLZ16S'],
+          ['The Calm Night Sleep & Dream Journal (EN)', '60 Nights of Restful Sleep & Dream Clarity', 'https://www.amazon.com/dp/B0HTQ5VXK9']
+        ]
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('btnTheme').textContent = state.theme === 'night' ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      state.theme = state.theme === 'paper' ? 'night' : 'paper';
+      persist(); applyTheme();
+      if (currentTab === 'detail') renderDetail(currentMapId);
+      if (currentTab === 'radar') renderRadar();
+    }
+    function toggleLang() {
+      state.lang = state.lang === 'ua' ? 'en' : 'ua';
+      persist(); renderAll();
+      if (currentTab === 'detail') renderDetail(currentMapId);
+    }
+
+    function switchTab(tab) {
+      if (tab !== 'detail') lastListTab = tab;
+      currentTab = tab;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const nb = document.getElementById('tab-' + (tab === 'detail' ? lastListTab : tab));
+      if (nb) nb.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'radar') renderRadar();
+      if (tab === 'library') renderLibrary();
+    }
+    function goBack() { stopTimer(); switchTab(lastListTab); }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function svgTextLines(x, y, text, size, fill, weight='600', anchor='middle', maxChars=26) {
+      const rawLines = String(text || '').split('\n');
+      const lines = [];
+      for (const rl of rawLines) {
+        if (rl.length <= maxChars) { lines.push(rl); continue; }
+        const words = rl.split(' ');
+        let cur = '';
+        for (const w of words) {
+          if ((cur + ' ' + w).trim().length <= maxChars) cur = (cur + ' ' + w).trim();
+          else { if (cur) lines.push(cur); cur = w; }
+        }
+        if (cur) lines.push(cur);
+      }
+      const lh = size * 1.24;
+      const startY = y - ((lines.length - 1) * lh) / 2;
+      return lines.map((ln, i) =>
+        `<text x="${x}" y="${(startY + i * lh).toFixed(1)}" text-anchor="${anchor}" fill="${fill}" font-size="${size}" font-weight="${i===0?weight:'500'}" font-family="Inter,Segoe UI,sans-serif">${esc(ln)}</text>`
+      ).join('');
+    }
+
+    /* ALL 16 BESPOKE ARCHITECTURAL SVG DIAGRAM ENGINES */
+    function renderDiagramSVG(type, labels) {
+      const L = i => (labels && labels[i]) ? labels[i] : '';
+      const S = 'var(--diag-stroke)', F = 'var(--diag-fill)', D = 'var(--diag-dark)', DT = 'var(--diag-dark-txt)', G = '#C69B56', M = 'var(--muted)';
+      let body = '';
+
+      if (type === 'concentric') {
+        body = `
+          <circle cx="280" cy="140" r="118" fill="${F}" stroke="${S}" stroke-width="1.5"/>
+          <circle cx="280" cy="140" r="78" fill="var(--diag-bg)" stroke="${G}" stroke-width="2"/>
+          <circle cx="280" cy="140" r="42" fill="${D}" stroke="${G}" stroke-width="1.5"/>
+          ${svgTextLines(280, 140, L(0), 10.5, DT, '700', 'middle', 15)}
+          ${svgTextLines(280, 82, L(1), 10, S, '700', 'middle', 22)}
+          ${svgTextLines(280, 236, L(2), 10, S, '600', 'middle', 28)}
+        `;
+      } else if (type === 'loop_break') {
+        body = `
+          <circle cx="205" cy="140" r="82" fill="none" stroke="${S}" stroke-width="2" stroke-dasharray="6 4"/>
+          <rect x="135" y="34" width="140" height="34" rx="17" fill="${F}" stroke="${S}" stroke-width="1.5"/>
+          ${svgTextLines(205, 55, L(0), 10.5, S, '700', 'middle', 20)}
+          <rect x="255" y="122" width="118" height="34" rx="17" fill="${F}" stroke="${S}" stroke-width="1.5"/>
+          ${svgTextLines(314, 143, L(1), 10.5, S, '700', 'middle', 16)}
+          <rect x="135" y="210" width="140" height="34" rx="17" fill="${F}" stroke="${S}" stroke-width="1.5"/>
+          ${svgTextLines(205, 231, L(2), 10.5, S, '700', 'middle', 20)}
+          <rect x="34" y="122" width="118" height="34" rx="17" fill="${F}" stroke="${S}" stroke-width="1.5"/>
+          ${svgTextLines(93, 143, L(3), 10.5, S, '700', 'middle', 16)}
+          <line x1="275" y1="62" x2="404" y2="62" stroke="${G}" stroke-width="2.5"/>
+          <polygon points="404,56 416,62 404,68" fill="${G}"/>
+          <rect x="418" y="32" width="128" height="62" rx="12" fill="${D}" stroke="${G}" stroke-width="1.5"/>
+          ${svgTextLines(482, 65, L(4), 10.5, DT, '700', 'middle', 18)}
+        `;
+      } else if (type === 'venn_3') {
+        body = `
+          <circle cx="225" cy="112" r="76" fill="${F}" fill-opacity="0.72" stroke="${S}" stroke-width="1.6"/>
+          <circle cx="335" cy="112" r="76" fill="${F}" fill-opacity="0.72" stroke="${G}" stroke-width="1.6"/>
+          <circle cx="280" cy="184" r="72" fill="${F}" fill-opacity="0.72" stroke="${S}" stroke-width="1.6"/>
+          <circle cx="280" cy="136" r="14" fill="${D}" stroke="${G}" stroke-width="1.5"/>
+          ${svgTextLines(198, 104, L(0), 10.5, S, '700', 'middle', 16)}
+          ${svgTextLines(362, 104, L(1), 10.5, S, '700', 'middle', 16)}
+          ${svgTextLines(280, 212, L(2), 10.5, S, '700', 'middle', 18)}
+        `;
+      } else if (type === 'wave_curve') {
+        body = `
+          <line x1="40" y1="220" x2="520" y2="220" stroke="${M}" stroke-width="1.2"/>
+          <path d="M 55 215 C 125 210, 165 55, 235 55 C 305 55, 345 195, 420 205 C 455 210, 485 170, 510 155" fill="none" stroke="${G}" stroke-width="3.2"/>
+          <circle cx="70" cy="212" r="6" fill="${S}"/>
+          <circle cx="235" cy="55" r="8" fill="${D}" stroke="${G}" stroke-width="2"/>
+          <circle cx="390" cy="200" r="6" fill="${S}"/>
+          <circle cx="495" cy="162" r="6" fill="${G}"/>
+          ${svgTextLines(85, 244, L(0), 10.5, S, '700', 'middle', 16)}
+          ${svgTextLines(235, 30, L(1), 11, S, '700', 'middle', 22)}
+          ${svgTextLines(380, 244, L(2), 10.5, S, '700', 'middle', 18)}
+          ${svgTextLines(480, 128, L(3), 10, G, '700', 'middle', 16)}
+        `;
+      } else if (type === 'funnel') {
+        body = `
+          <polygon points="80,32 480,32 420,92 140,92" fill="${F}" stroke="${S}" stroke-width="1.5"/>
+          <polygon points="145,100 415,100 370,154 190,154" fill="${F}" stroke="${G}" stroke-width="1.5"/>
+          <polygon points="195,162 365,162 332,208 228,208" fill="${F}" stroke="${S}" stroke-width="1.5"/>
+          <rect x="195" y="218" width="170" height="40" rx="10" fill="${D}" stroke="${G}" stroke-width="1.6"/>
+          ${svgTextLines(280, 64, L(0), 11.5, S, '700', 'middle', 34)}
+          ${svgTextLines(280, 130, L(1), 11, S, '600', 'middle', 30)}
+          ${svgTextLines(280, 188, L(2), 10.5, S, '600', 'middle', 24)}
+          ${svgTextLines(280, 241, L(3), 11.5, DT, '700', 'middle', 24)}
+        `;
+      } else if (type === 'iceberg') {
+        body = `
+          <line x1="36" y1="114" x2="524" y2="114" stroke="${G}" stroke-width="2" stroke-dasharray="6 4"/>
+          <polygon points="280,28 350,114 210,114" fill="${F}" stroke="${S}" stroke-width="1.8"/>
+          <polygon points="200,118 360,118 425,248 135,248" fill="${D}" stroke="${G}" stroke-width="1.8"/>
+          ${svgTextLines(280, 86, L(0), 10.5, S, '700', 'middle', 26)}
+          ${svgTextLines(280, 188, L(1), 11.5, DT, '700', 'middle', 30)}
+        `;
+      } else if (type === 'tree_branch') {
+        body = `
+          <rect x="26" y="106" width="136" height="68" rx="12" fill="${D}" stroke="${G}" stroke-width="1.6"/>
+          ${svgTextLines(94, 142, L(0), 11, DT, '700', 'middle', 17)}
+          <path d="M162,140 C210,140 210,56 268,56" fill="none" stroke="${S}" stroke-width="1.8"/>
+          <path d="M162,140 L268,140" fill="none" stroke="${G}" stroke-width="2.4"/>
+          <path d="M162,140 C210,140 210,224 268,224" fill="none" stroke="${S}" stroke-width="1.8"/>
+          <rect x="270" y="28" width="262" height="56" rx="10" fill="${F}" stroke="${S}" stroke-width="1.4"/>
+          <rect x="270" y="112" width="262" height="56" rx="10" fill="${F}" stroke="${G}" stroke-width="2"/>
+          <rect x="270" y="196" width="262" height="56" rx="10" fill="${F}" stroke="${S}" stroke-width="1.4"/>
+          ${svgTextLines(401, 58, L(1), 11, S, '700', 'middle', 32)}
+          ${svgTextLines(401, 142, L(2), 11, S, '700', 'middle', 32)}
+          ${svgTextLines(401, 226, L(3), 11, S, '700', 'middle', 32)}
+        `;
+      } else if (type === 'matrix_2x2') {
+        body = `
+          <rect x="112" y="44" width="190" height="96" rx="10" fill="${D}" stroke="${G}" stroke-width="1.6"/>
+          <rect x="312" y="44" width="190" height="96" rx="10" fill="${F}" stroke="${S}" stroke-width="1.4"/>
+          <rect x="112" y="150" width="190" height="96" rx="10" fill="${F}" stroke="${S}" stroke-width="1.4"/>
+          <rect x="312" y="150" width="190" height="96" rx="10" fill="${F}" stroke="${M}" stroke-width="1.2" stroke-dasharray="4 3"/>
+          ${svgTextLines(207, 26, L(2), 10, G, '700', 'middle', 22)}
+          ${svgTextLines(407, 26, L(3), 10, M, '700', 'middle', 22)}
+          ${svgTextLines(56, 94, L(0), 9.5, G, '700', 'middle', 12)}
+          ${svgTextLines(56, 200, L(1), 9.5, M, '700', 'middle', 12)}
+          ${svgTextLines(207, 94, L(4), 11.5, DT, '700', 'middle', 22)}
+          ${svgTextLines(407, 94, L(5), 11, S, '700', 'middle', 22)}
+          ${svgTextLines(207, 200, L(6), 11, S, '700', 'middle', 22)}
+          ${svgTextLines(407, 200, L(7), 11, M, '600', 'middle', 22)}
+        `;
+      } else if (type === 'horizon_3') {
+        body = `
+          <line x1="50" y1="142" x2="510" y2="142" stroke="${G}" stroke-width="2.2"/>
+          <circle cx="115" cy="142" r="46" fill="${F}" stroke="${S}" stroke-width="1.6"/>
+          <circle cx="280" cy="142" r="56" fill="${F}" stroke="${G}" stroke-width="2"/>
+          <circle cx="445" cy="142" r="66" fill="${D}" stroke="${G}" stroke-width="2"/>
+          ${svgTextLines(115, 144, L(0), 10.5, S, '700', 'middle', 14)}
+          ${svgTextLines(280, 144, L(1), 11, S, '700', 'middle', 16)}
+          ${svgTextLines(445, 144, L(2), 11.5, DT, '700', 'middle', 18)}
+        `;
+      } else if (type === 'compass_4') {
+        body = `
+          <circle cx="280" cy="140" r="88" fill="none" stroke="${G}" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <line x1="280" y1="62" x2="280" y2="218" stroke="${G}" stroke-width="1.6"/>
+          <line x1="180" y1="140" x2="380" y2="140" stroke="${G}" stroke-width="1.6"/>
+          <circle cx="280" cy="140" r="14" fill="${D}" stroke="${G}" stroke-width="2"/>
+          <rect x="200" y="16" width="160" height="46" rx="10" fill="${D}" stroke="${G}" stroke-width="1.5"/>
+          <rect x="382" y="114" width="160" height="52" rx="10" fill="${F}" stroke="${S}" stroke-width="1.4"/>
+          <rect x="200" y="216" width="160" height="48" rx="10" fill="${F}" stroke="${S}" stroke-width="1.4"/>
+          <rect x="18" y="114" width="160" height="52" rx="10" fill="${F}" stroke="${S}" stroke-width="1.4"/>
+          ${svgTextLines(280, 41, L(0), 10.5, DT, '700', 'middle', 22)}
+          ${svgTextLines(462, 141, L(1), 10.5, S, '700', 'middle', 21)}
+          ${svgTextLines(280, 242, L(2), 10.5, S, '700', 'middle', 22)}
+          ${svgTextLines(98, 141, L(3), 10.5, S, '700', 'middle', 21)}
+        `;
+      } else if (type === 'two_doors') {
+        body = `
+          <path d="M84,244 L84,96 A74,64 0 0,1 232,96 L232,244 Z" fill="${F}" stroke="${S}" stroke-width="2"/>
+          <path d="M328,244 L328,96 A74,64 0 0,1 476,96 L476,244 Z" fill="${D}" stroke="${G}" stroke-width="2.2"/>
+          <circle cx="212" cy="154" r="5" fill="${S}"/>
+          <circle cx="348" cy="154" r="5" fill="${G}"/>
+          ${svgTextLines(158, 152, L(0), 11.5, S, '700', 'middle', 20)}
+          ${svgTextLines(402, 152, L(1), 11.5, DT, '700', 'middle', 20)}
+        `;
+      } else if (type === 'balance_scale') {
+        body = `
+          <polygon points="280,174 304,234 256,234" fill="${D}" stroke="${G}" stroke-width="1.6"/>
+          <line x1="120" y1="158" x2="440" y2="188" stroke="${G}" stroke-width="3"/>
+          <rect x="50" y="76" width="196" height="72" rx="12" fill="${F}" stroke="${S}" stroke-width="1.6"/>
+          <rect x="314" y="102" width="196" height="76" rx="12" fill="${D}" stroke="${G}" stroke-width="1.8"/>
+          ${svgTextLines(148, 114, L(0), 11, S, '700', 'middle', 24)}
+          ${svgTextLines(412, 142, L(1), 11, DT, '700', 'middle', 24)}
+        `;
+      } else if (type === 'bridge_gap') {
+        body = `
+          <path d="M84,185 Q280,68 476,185" fill="none" stroke="${G}" stroke-width="3"/>
+          <circle cx="84" cy="185" r="10" fill="${S}"/>
+          <circle cx="280" cy="126" r="14" fill="${D}" stroke="${G}" stroke-width="2.5"/>
+          <circle cx="476" cy="185" r="10" fill="none" stroke="${M}" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="26" y="206" width="130" height="44" rx="10" fill="${F}" stroke="${S}" stroke-width="1.3"/>
+          <rect x="180" y="34" width="200" height="58" rx="12" fill="${D}" stroke="${G}" stroke-width="1.6"/>
+          <rect x="404" y="206" width="134" height="44" rx="10" fill="${F}" stroke="${M}" stroke-width="1.3" stroke-dasharray="4 3"/>
+          ${svgTextLines(91, 230, L(0), 10.5, S, '700', 'middle', 17)}
+          ${svgTextLines(280, 65, L(1), 11.5, DT, '700', 'middle', 24)}
+          ${svgTextLines(471, 230, L(2), 10.5, M, '600', 'middle', 18)}
+        `;
+      } else if (type === 'battery_audit') {
+        body = `
+          <rect x="42" y="54" width="222" height="172" rx="14" fill="${D}" stroke="${G}" stroke-width="2"/>
+          <rect x="122" y="42" width="62" height="12" rx="4" fill="${G}"/>
+          <rect x="296" y="54" width="222" height="172" rx="14" fill="${F}" stroke="${S}" stroke-width="1.8"/>
+          <rect x="376" y="42" width="62" height="12" rx="4" fill="${S}"/>
+          ${svgTextLines(153, 142, L(0), 11.5, DT, '700', 'middle', 25)}
+          ${svgTextLines(407, 142, L(1), 11.5, S, '700', 'middle', 25)}
+        `;
+      } else if (type === 'radar_hex') {
+        const pts = (r) => Array.from({length:6}, (_,i)=>{
+          const a = -Math.PI/2 + i*Math.PI/3;
+          return `${(280 + r*Math.cos(a)).toFixed(1)},${(140 + r*Math.sin(a)).toFixed(1)}`;
+        }).join(' ');
+        const lbls = Array.from({length:6}, (_,i)=>{
+          const a = -Math.PI/2 + i*Math.PI/3;
+          return svgTextLines(280 + 114*Math.cos(a), 142 + 104*Math.sin(a), L(i), 10.5, S, '700', 'middle', 18);
+        }).join('');
+        body = `
+          <polygon points="${pts(84)}" fill="${F}" stroke="${S}" stroke-width="1.5"/>
+          <polygon points="${pts(52)}" fill="none" stroke="${G}" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polygon points="${pts(24)}" fill="${D}" stroke="${G}" stroke-width="1.4"/>
+          ${lbls}
+        `;
+      } else {
+        // perimeter & fallback 3-stage architecture
+        body = `
+          <rect x="28" y="68" width="150" height="144" rx="12" fill="${F}" stroke="${S}" stroke-width="1.6"/>
+          <rect x="205" y="68" width="150" height="144" rx="12" fill="${F}" stroke="${G}" stroke-width="2"/>
+          <rect x="382" y="68" width="150" height="144" rx="12" fill="${D}" stroke="${G}" stroke-width="1.8"/>
+          <line x1="178" y1="140" x2="202" y2="140" stroke="${G}" stroke-width="2.5"/>
+          <line x1="355" y1="140" x2="379" y2="140" stroke="${G}" stroke-width="2.5"/>
+          ${svgTextLines(103, 142, L(0), 11, S, '700', 'middle', 19)}
+          ${svgTextLines(280, 142, L(1), 11, S, '700', 'middle', 19)}
+          ${svgTextLines(457, 142, L(2), 11, DT, '700', 'middle', 19)}
+        `;
+      }
+      return `<svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+    }
+
+    function renderTriage() {
+      const lang = state.lang;
+      const items = DATA.meta[lang].triage;
+      const doneCnt = Object.keys(state.entries).length;
+      document.getElementById('stDone').textContent = `${doneCnt}/50`;
+      document.getElementById('stStreak').textContent = state.streak.length;
+      const vals = Object.values(state.entries).map(e => Number(e.after || 0)).filter(Boolean);
+      document.getElementById('stDrop').textContent = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) + '/10' : '—';
+
+      document.getElementById('triageGrid').innerHTML = items.map(it => `
+        <div class="triage-card">
+          <div class="triage-q">${esc(it.label)}</div>
+          <div class="triage-chips">
+            ${it.ids.map(id => {
+              const m = MAPS_BY_ID[id];
+              const title = m ? m[lang].title : '#' + id;
+              return `<button class="map-chip" onclick="openMap(${id})">#${id} · ${esc(title.slice(0, 26))}${title.length>26?'…':''}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLibrary() {
+      const lang = state.lang;
+      const t = UI[lang];
+      const fRow = document.getElementById('chapterFilters');
+      const chips = [
+        ['all', t.allChip],
+        ['fav', t.favChip],
+        ['done', t.doneChip],
+        ...DATA.chapters.map(c => [String(c.num), `${t.chPrefix} ${c.num}: ${c[lang].title}`])
+      ];
+      fRow.innerHTML = chips.map(([k, lbl]) =>
+        `<button class="f-chip ${activeChapter===k?'active':''}" onclick="activeChapter='${k}';renderLibrary()">${esc(lbl)}</button>`
+      ).join('');
+
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filtered = ALL_MAPS.filter(m => {
+        if (activeChapter === 'fav' && !state.favs.includes(m.id)) return false;
+        if (activeChapter === 'done' && !state.entries[m.id]) return false;
+        if (!['all','fav','done'].includes(activeChapter) && String(m.ch) !== activeChapter) return false;
+        if (!q) return true;
+        const hay = `${m.id} ${m.ua.title} ${m.ua.sub} ${m.en.title} ${m.en.sub} ${m[lang].why}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById('mapsGrid').innerHTML = filtered.map(m => {
+        const d = m[lang];
+        const isDone = !!state.entries[m.id];
+        const isFav = state.favs.includes(m.id);
+        return `
+          <div class="map-card" onclick="openMap(${m.id})">
+            <div class="mc-top">
+              <span>${t.cardWord} #${String(m.id).padStart(2,'0')}</span>
+              <span class="mc-badges">${isFav?'★':''} ${isDone?'✅':''}</span>
+            </div>
+            <div class="mc-title">${esc(d.title)}</div>
+            <div class="mc-sub">${esc(d.sub)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openMap(id) {
+      currentMapId = id;
+      resetTimer();
+      renderDetail(id);
+      switchTab('detail');
+    }
+    function openRandomMap() {
+      const r = ALL_MAPS[Math.floor(Math.random() * ALL_MAPS.length)];
+      openMap(r.id);
+    }
+    function navMap(delta) {
+      let next = currentMapId + delta;
+      if (next < 1) next = 50;
+      if (next > 50) next = 1;
+      openMap(next);
+    }
+
+    function renderDetail(id) {
+      const m = MAPS_BY_ID[id];
+      const lang = state.lang;
+      const d = m[lang];
+      const meta = DATA.meta[lang];
+      const t = UI[lang];
+      const saved = state.entries[id] || {};
+
+      document.getElementById('detEyebrow').textContent = `${t.cardWord} #${String(id).padStart(2,'0')} ${t.ofWord}`;
+      document.getElementById('detTitle').textContent = d.title;
+      document.getElementById('detSub').textContent = d.sub;
+      document.getElementById('detSvgWrap').innerHTML = renderDiagramSVG(m.diagram, d.d_labels);
+      document.getElementById('detWhyLbl').textContent = meta.why_stuck;
+      document.getElementById('detWhy').textContent = d.why;
+      document.getElementById('detShiftLbl').textContent = meta.key_shift;
+      document.getElementById('detShift').textContent = d.shift;
+      document.getElementById('btnFav').textContent = state.favs.includes(id) ? '★' : '☆';
+
+      document.getElementById('wsStep1Lbl').textContent = meta.step1_lbl;
+      document.getElementById('wsStep2Lbl').textContent = meta.step2_lbl;
+      document.getElementById('wsStep3Lbl').textContent = meta.step3_lbl;
+      document.getElementById('wsP1').textContent = d.p1;
+      document.getElementById('wsP3').textContent = d.p3;
+      document.getElementById('wsIn1').value = saved.in1 || '';
+      document.getElementById('wsIn3').value = saved.in3 || '';
+
+      const hdrs = d.c_hdrs || ['1', '2'];
+      const cw = document.getElementById('wsCanvas');
+      cw.className = 'canvas-grid ' + (hdrs.length === 3 ? 'cols-3' : (hdrs.length >= 2 ? 'cols-2' : ''));
+      cw.innerHTML = hdrs.map((h, idx) => `
+        <div class="canvas-cell">
+          <div class="canvas-hdr">${esc(h)}</div>
+          <textarea class="ws-ta" id="wsC_${idx}" rows="3">${esc((saved.cols && saved.cols[idx]) || '')}</textarea>
+        </div>
+      `).join('');
+
+      document.getElementById('slBefore').value = saved.before || 7;
+      document.getElementById('slAfter').value = saved.after || 8;
+      updateSliders();
+    }
+
+    function updateSliders() {
+      document.getElementById('valBefore').textContent = document.getElementById('slBefore').value + ' / 10';
+      document.getElementById('valAfter').textContent = document.getElementById('slAfter').value + ' / 10';
+    }
+
+    function saveCurrentMap() {
+      const m = MAPS_BY_ID[currentMapId];
+      const hdrs = m[state.lang].c_hdrs || [];
+      const cols = hdrs.map((_, i) => (document.getElementById('wsC_' + i)?.value || '').trim());
+      state.entries[currentMapId] = {
+        id: currentMapId,
+        in1: document.getElementById('wsIn1').value.trim(),
+        cols,
+        in3: document.getElementById('wsIn3').value.trim(),
+        before: Number(document.getElementById('slBefore').value),
+        after: Number(document.getElementById('slAfter').value),
+        updatedAt: new Date().toISOString()
+      };
+      const nextDay = Math.min(30, state.streak.length + 1);
+      if (!state.streak.includes(nextDay)) state.streak.push(nextDay);
+      persist();
+      renderTriage();
+      showToast(UI[state.lang].savedToast);
+    }
+
+    function toggleFav() {
+      const idx = state.favs.indexOf(currentMapId);
+      if (idx >= 0) state.favs.splice(idx, 1);
+      else state.favs.push(currentMapId);
+      persist();
+      document.getElementById('btnFav').textContent = state.favs.includes(currentMapId) ? '★' : '☆';
+    }
+
+    /* Gentle 3-Minute Timer + Soft Chime */
+    function renderTimer() {
+      const mm = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const ss = String(timerSec % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mm}:${ss}`;
+      document.getElementById('timerToggle').textContent = timerHandle ? UI[state.lang].pause : UI[state.lang].start;
+    }
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = 528;
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.4);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 1.4);
+      } catch (e) {}
+    }
+    function toggleTimer() {
+      if (timerHandle) { stopTimer(); return; }
+      if (timerSec <= 0) timerSec = 180;
+      timerHandle = setInterval(() => {
+        timerSec--;
+        renderTimer();
+        if (timerSec <= 0) { stopTimer(); playChime(); showToast(UI[state.lang].timerDone); }
+      }, 1000);
+      renderTimer();
+    }
+    function stopTimer() { clearInterval(timerHandle); timerHandle = null; renderTimer(); }
+    function resetTimer() { stopTimer(); timerSec = 180; renderTimer(); }
+
+    /* Live 6-Axis Clarity Radar + 30-Day Streak + Journal */
+    function renderRadar() {
+      const lang = state.lang;
+      const axes = DATA.meta[lang].audit_axes;
+      const cx = 160, cy = 150, R = 98;
+      const ring = r => Array.from({length:6}, (_,i)=>{
+        const a = -Math.PI/2 + i*Math.PI/3;
+        return `${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+      const poly = vals => vals.map((v,i)=>{
+        const a = -Math.PI/2 + i*Math.PI/3;
+        const r = R * (v / 10);
+        return `${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+
+      let svg = `<svg viewBox="0 0 320 300" style="width:100%;max-width:340px;margin:0 auto;display:block;">`;
+      [0.33, 0.66, 1].forEach(k => { svg += `<polygon points="${ring(R*k)}" fill="none" stroke="var(--border)" stroke-width="1"/>`; });
+      axes.forEach((ax, i) => {
+        const a = -Math.PI/2 + i*Math.PI/3;
+        svg += `<line x1="${cx}" y1="${cy}" x2="${(cx+R*Math.cos(a)).toFixed(1)}" y2="${(cy+R*Math.sin(a)).toFixed(1)}" stroke="var(--border)" stroke-width="1"/>`;
+        svg += svgTextLines(cx + (R+28)*Math.cos(a), cy + (R+24)*Math.sin(a), ax, 9.5, 'var(--ink)', '700', 'middle', 14);
+      });
+      if (state.baseline) {
+        svg += `<polygon points="${poly(state.baseline)}" fill="rgba(92,102,115,0.20)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      }
+      svg += `<polygon points="${poly(state.radar)}" fill="rgba(198,155,86,0.34)" stroke="#C69B56" stroke-width="2.5"/>`;
+      svg += `</svg>`;
+      document.getElementById('radarSvgWrap').innerHTML = svg;
+
+      document.getElementById('radarSliders').innerHTML = axes.map((ax, i) => `
+        <div class="sl-box" style="margin-bottom:8px;">
+          <label><span>${esc(ax)}</span><span>${state.radar[i]} / 10</span></label>
+          <input type="range" min="1" max="10" value="${state.radar[i]}" oninput="state.radar[${i}]=Number(this.value);persist();renderRadar()" />
+        </div>
+      `).join('');
+
+      document.getElementById('baselineHint').textContent = state.baseline ? '● — ' + (lang==='ua'?'Сьогодні (золото) · Пунктир — Старт':'Today (gold) · Dashed — Baseline') : '';
+
+      document.getElementById('streakGrid').innerHTML = Array.from({length:30}, (_,i)=>{
+        const day = i + 1;
+        const done = state.streak.includes(day);
+        return `<button class="day-cell ${done?'done':''}" onclick="toggleDay(${day})">${day}</button>`;
+      }).join('');
+
+      const list = Object.values(state.entries).sort((a,b) => (b.updatedAt||'').localeCompare(a.updatedAt||''));
+      document.getElementById('journalList').innerHTML = list.length ? list.map(e => {
+        const m = MAPS_BY_ID[e.id];
+        const dt = e.updatedAt ? e.updatedAt.slice(0,10) : '';
+        return `
+          <div class="entry-item" onclick="openMap(${e.id})">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gold);font-weight:700;">
+              <span>#${String(e.id).padStart(2,'0')} · ${esc(m[lang].title)}</span>
+              <span>${dt} · ${e.before}→${e.after}/10</span>
+            </div>
+            <div style="font-size:13px;color:var(--muted);margin-top:3px;">${esc(e.in3 || e.in1 || '✓')}</div>
+          </div>
+        `;
+      }).join('') : `<p style="font-size:13.5px;color:var(--muted);">${esc(UI[lang].emptyJrn)}</p>`;
+    }
+
+    function saveRadarBaseline() {
+      state.baseline = [...state.radar];
+      persist(); renderRadar();
+      showToast(UI[state.lang].baseSaved);
+    }
+    function toggleDay(day) {
+      const idx = state.streak.indexOf(day);
+      if (idx >= 0) state.streak.splice(idx, 1);
+      else state.streak.push(day);
+      persist(); renderRadar(); renderTriage();
+    }
+    function exportJournal() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type: 'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'atlas_of_clarity_journal.json';
+      a.click();
+    }
+
+    function renderAbout() {
+      const t = UI[state.lang];
+      document.getElementById('booksLinks').innerHTML = t.books.map(([title, sub, url]) => `
+        <a href="${url}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-left:3.5px solid var(--gold);border-radius:12px;padding:12px 14px;">
+          <div style="font-weight:700;font-size:14px;">${esc(title)} ↗</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${esc(sub)}</div>
+        </a>
+      `).join('');
+    }
+
+    function renderAll() {
+      const t = UI[state.lang];
+      document.documentElement.lang = state.lang === 'ua' ? 'uk' : 'en';
+      document.getElementById('btnLang').textContent = state.lang === 'ua' ? 'EN' : 'UA';
+      ['brandTitle','brandSub','heroKicker','heroTitle','heroDesc','btnRandom','btnAllMaps',
+       'lblDone','lblStreak','lblDrop','triageHeading','libHeading','btnBack','wsTitle',
+       'lblNoiseBefore','lblClarityAfter','btnSaveMap','radEyebrow','radTitle','radSub',
+       'btnBaseline','trkEyebrow','trkTitle','trkSub','jrnTitle','btnExport',
+       'abtKicker','abtName','abtBio','bkEyebrow','bkTitle','prvEyebrow','prvTxt',
+       'navTriage','navLib','navRadar','navAbout'].forEach(id => {
+         const el = document.getElementById(id);
+         if (el && t[id]) el.textContent = t[id];
+      });
+      document.getElementById('searchInput').placeholder = t.searchPh;
+      document.getElementById('btnPrevMap').textContent = t.prev;
+      document.getElementById('btnNextMap').textContent = t.next;
+      renderTimer();
+      renderTriage();
+      renderLibrary();
+      renderRadar();
+      renderAbout();
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('pwaInstallWrap').style.display = 'flex';
+    });
+    async function triggerInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('pwaInstallWrap').style.display = 'none';
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
